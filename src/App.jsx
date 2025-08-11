@@ -1,67 +1,40 @@
-import { useState } from "react";
 import Lottie from "lottie-react";
-import sampleAnimation from "./sample-animation.json";
+import anim1 from "./animations/anim1.json";
+import anim2 from "./animations/anim2.json";
+// import others up to anim8...
+
+const characters = [
+  { anim: anim1, x: 100, y: 400 },
+  { anim: anim2, x: 300, y: 420 },
+  // add more characters here with different x,y
+];
 
 export default function App() {
-  const [showModal, setShowModal] = useState(false);
-
   return (
     <div
       style={{
         width: "100%",
         height: "100vh",
-        backgroundImage: "url('/Lottie Lego.gif')",
+        backgroundImage: "url('/chair.jpg')",
         backgroundSize: "cover",
-        backgroundPosition: "center",
         position: "relative",
       }}
     >
-      {/* Lottie Character */}
-      <div
-        style={{
-          position: "absolute",
-          bottom: "50px",
-          left: "100px",
-          width: "150px",
-          cursor: "pointer",
-        }}
-        onClick={() => setShowModal(true)}
-      >
-        <Lottie
-          animationData={sampleAnimation}
-          loop
-          style={{ width: "100%", height: "100%" }}
-        />
-      </div>
-
-      {/* Simple Modal */}
-      {showModal && (
+      {characters.map((c, i) => (
         <div
+          key={i}
           style={{
-            position: "fixed",
-            top: 0,
-            left: 0,
-            width: "100%",
-            height: "100%",
-            background: "rgba(0,0,0,0.5)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
+            position: "absolute",
+            left: `${c.x}px`,
+            top: `${c.y}px`,
+            width: "100px",
+            cursor: "pointer",
           }}
-          onClick={() => setShowModal(false)}
+          onClick={() => alert(`Character ${i + 1} clicked`)}
         >
-          <div
-            style={{
-              background: "white",
-              padding: "20px",
-              borderRadius: "10px",
-            }}
-          >
-            <h2>Character Clicked!</h2>
-            <p>This is where your modal content would go.</p>
-          </div>
+          <Lottie animationData={c.anim} loop />
         </div>
-      )}
+      ))}
     </div>
   );
 }
